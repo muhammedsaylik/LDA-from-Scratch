@@ -54,25 +54,26 @@ $$\text{Threshold} = \frac{(w^T \mu_0) + (w^T \mu_1)}{2}$$
 ---
 ## Analysis & Results
 
-The custom `FisherLDA` library was validated using a synthetic two-dimensional dataset. The model successfully condensed the feature space and established a clear decision boundary.
+To test our custom `FisherLDA` library, we generated two distinct dataset groups from multivariate normal distributions (Class 0 and Class 1) and introduced an unseen test sample into the system.
 
 ### Performance Dashboard
 
-Below is the visual analytical report showing both the spatial hyperplane separation in the 2D feature space and the efficiency of the variance compression on the 1D Fisher projection axis.
+The dashboard below illustrates how the model handles the data in both 2D space and after projecting it down to 1D:
 
 ![Fisher LDA Module Performance](lda.png)
 
-### Diagnostics Summary
+### Quick Diagnostics
 
-Based on the quantitative results from the dashboard:
-* **Class 0 Project Centroid Range:** Evaluated tightly between the latent space region of $+2.0$ and $+5.0$.
-* **Class 1 Project Centroid Range:** Compressed efficiently within the negative region of $-2.0$ and $-6.0$.
-* **Calculated Efficacy Boundary (Threshold):** Established near the optimal projection center of $0.15$.
-* **Out-of-Sample Test Instance Inference:** The unseen test coordinate $(X_1 = 7.0, X_2 = 4.0)$ was successfully transformed into a 1D projection score of approximately $+1.70$. Since it sits safely above the decision threshold, the model robustly assigned it to **Class 0**, confirming maximum margin separation.
+* **Training Groups:** Class 0 (represented in grey) and Class 1 (represented in green) are successfully separated by the linear decision boundary line.
+* **Test Sample Evaluation:** We introduced a new out-of-sample data point at coordinates $(X_1 = 7.0, X_2 = 4.0)$ (marked with the orange plus sign). 
+* **Classification Decision:** When projected onto the 1D Fisher axis, the test sample clearly falls into the positive territory belonging to Class 0. As a result, the model correctly and cleanly assigns this new data point to **Class 0**.
 
 ---
 
 ## Conclusion
-This implementation demonstrates that Fisher's geometric approach to Linear Discriminant Analysis provides a highly effective, mathematically rigorous method for binary classification and dimensionality reduction without relying on heavy external machine learning libraries.
+This project successfully shows that we can build a lightweight and highly efficient classification pipeline using only raw mathematics and `numpy`. The model smoothly reduces dimensions while preserving the exact layout needed to make accurate decisions for any newly added data group.
 
-Thank you for reviewing this work.
+Thank you for reviewing this work!
+
+---
+
